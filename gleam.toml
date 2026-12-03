@@ -12,3 +12,6 @@ gleam_json = ">= 3.0.0 and < 4.0.0"
 
 [dev-dependencies]
 unitest = ">= 1.6.1 and < 2.0.0"
+
+[tools.trellis.publish.lifecycle]
+default = "git_only"

@@ -34,7 +34,9 @@ mise exec -- just
 
 mise manages Erlang, Gleam, Node.js, pnpm, just 1.59.0, and the native
 [Trellis](https://github.com/tylerbutler/trellis) 1.8.0 CLI. Trellis discovers
-the root Gleam package automatically; no workspace configuration is needed.
+the root Gleam package automatically. The `git_only` publishing lifecycle in
+`gleam.toml` keeps changelogs, versioning, git tags, and GitHub Releases enabled,
+but excludes the package from Hex publishing.
 The package defaults to Erlang, while build, test, and check cover both Erlang
 and JavaScript.
 
