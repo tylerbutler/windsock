@@ -77,6 +77,10 @@ The Cloudflare adapter builds the static pages and a Worker entry point in
 as the `windsock-website` Worker. The `website/public/.assetsignore` file keeps
 the Worker code and routing metadata out of the public assets.
 
+The site does not use server-side sessions. `session: false` in
+`website/astro.config.mjs` disables the adapter's default `SESSION` KV binding,
+so preview and production deployments do not require a session namespace.
+
 To deploy from your computer, authenticate with Cloudflare, then build and deploy:
 
 ```sh
