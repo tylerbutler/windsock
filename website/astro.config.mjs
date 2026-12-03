@@ -5,6 +5,10 @@ import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
   site: 'https://tylerbutler.github.io/windsock',
+  compressHTML: true,
   integrations: [expressiveCode()],
-  adapter: cloudflare(),
+  adapter: cloudflare({
+    imageService: 'compile',
+    prerenderEnvironment: 'node',
+  }),
 });
