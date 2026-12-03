@@ -72,10 +72,17 @@ For Cloudflare Workers Builds, set the root directory to `website`, the build
 command to `pnpm run build`, the deploy command to `pnpm exec wrangler deploy`,
 and the build variable `PNPM_VERSION` to `10.11.1`.
 
-The Cloudflare adapter builds the static pages and a Worker entry point in
-`website/dist/`. The `website/wrangler.jsonc` configuration deploys these files
-as the `windsock-website` Worker. The `website/public/.assetsignore` file keeps
-the Worker code and routing metadata out of the public assets.
+Astro builds the static site in `website/dist/` without a Cloudflare adapter.
+The `website/wrangler.jsonc` configuration deploys these files as the
+`windsock-website` static-assets Worker, with no Worker script or KV bindings.
+The site does not use server-side sessions, so it needs no `SESSION` KV namespace.
+
+When rebuilding an existing adapter-based checkout, remove the generated
+`website/dist/` and `website/.wrangler/deploy/` directories first. Otherwise, a
+stale `.wrangler/deploy/config.json` can redirect Wrangler to an old generated
+configuration containing the unwanted `SESSION` binding. A clean checkout needs
+no such cleanup. After building, `pnpm exec wrangler deploy --dry-run` (from
+`website/`) checks the static-assets configuration without deploying.
 
 To deploy from your computer, authenticate with Cloudflare, then build and deploy:
 
