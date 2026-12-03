@@ -7,6 +7,7 @@ export default defineConfig({
   site: 'https://tylerbutler.github.io/windsock',
   compressHTML: true,
   integrations: [expressiveCode()],
+  session: false,
   adapter: cloudflare({
     imageService: 'compile',
     prerenderEnvironment: 'node',
