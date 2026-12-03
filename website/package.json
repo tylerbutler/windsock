@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.11.1",
+  "packageManager": "pnpm@12.23.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -11,10 +11,10 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.13",
-    "astro": "^5.13.0",
-    "astro-expressive-code": "^0.44.0"
+    "astro": "^5.18.2",
+    "astro-expressive-code": "^0.44.4"
   },
   "devDependencies": {
-    "wrangler": "^4.149.0"
+    "wrangler": "^4.168.0"
   }
 }
