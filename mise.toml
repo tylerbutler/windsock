@@ -1,0 +1,7 @@
+[tools]
+erlang = "29.1.2"
+gleam = "1.16.0"
+node = "24"
+pnpm = "10.11.1"
+just = "1.59.0"
+"github:tylerbutler/trellis" = "1.8.0"
